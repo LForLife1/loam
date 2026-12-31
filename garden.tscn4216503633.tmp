@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://bp73byvilj005"]
+
+[ext_resource type="Script" uid="uid://b5u7o5fahfvgw" path="res://garden.gd" id="1_2vcl1"]
+[ext_resource type="Script" uid="uid://b5sx6mqa23n3p" path="res://camera_2d.gd" id="1_m30i6"]
+[ext_resource type="Script" uid="uid://dcw6vh7sxbw7e" path="res://area_2d.gd" id="2_gc0xh"]
+
+[sub_resource type="Gradient" id="Gradient_qb2l5"]
+offsets = PackedFloat32Array(0, 0.81395346)
+colors = PackedColorArray(1, 0.60580826, 0.19073659, 1, 1, 0.3372549, 0.3372549, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gc0xh"]
+gradient = SubResource("Gradient_qb2l5")
+width = 2000
+height = 360
+fill = 1
+fill_from = Vector2(0.4957627, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qb2l5"]
+
+[node name="Garden" type="Node2D" unique_id=2001522613]
+script = ExtResource("1_2vcl1")
+
+[node name="Sky" type="ColorRect" parent="." unique_id=715198222]
+offset_right = 2000.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(0.78431374, 0.74509805, 0.8392157, 1)
+
+[node name="Ground" type="ColorRect" parent="." unique_id=1468049585]
+offset_top = 270.0
+offset_right = 2000.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.61960787, 0.72156864, 0.16470589, 1)
+
+[node name="flower1" type="Node2D" parent="." unique_id=333601321]
+position = Vector2(200, 160)
+
+[node name="bud" type="ColorRect" parent="flower1" unique_id=1473223173]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(1, 0.19898057, 0.3075202, 1)
+
+[node name="core" type="ColorRect" parent="flower1" unique_id=1226350696]
+offset_left = 13.0
+offset_top = 12.0
+offset_right = 27.0
+offset_bottom = 26.0
+color = Color(1, 0.7864536, 0.44218528, 1)
+
+[node name="stem" type="ColorRect" parent="flower1" unique_id=192475633]
+offset_left = 13.0
+offset_top = 40.0
+offset_right = 27.0
+offset_bottom = 130.0
+color = Color(0.1274039, 0.5546875, 0.17549945, 1)
+
+[node name="flower3" type="Node2D" parent="." unique_id=169348268]
+position = Vector2(350, 160)
+
+[node name="bud" type="ColorRect" parent="flower3" unique_id=1829981880]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(1, 0.19898057, 0.3075202, 1)
+
+[node name="core" type="ColorRect" parent="flower3" unique_id=1542922558]
+offset_left = 13.0
+offset_top = 12.0
+offset_right = 27.0
+offset_bottom = 26.0
+color = Color(1, 0.7864536, 0.44218528, 1)
+
+[node name="stem" type="ColorRect" parent="flower3" unique_id=237715891]
+offset_left = 13.0
+offset_top = 40.0
+offset_right = 27.0
+offset_bottom = 130.0
+color = Color(0.1274039, 0.5546875, 0.17549945, 1)
+
+[node name="Dirt1" type="ColorRect" parent="." unique_id=823734528]
+offset_top = 360.0
+offset_right = 2000.0
+offset_bottom = 540.0
+color = Color(0.7647059, 0.5568628, 0.4392157, 1)
+
+[node name="Dirt2" type="ColorRect" parent="." unique_id=451931682]
+offset_top = 540.0
+offset_right = 2000.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.6156863, 0.41960785, 0.3254902, 1)
+
+[node name="Dirt3" type="ColorRect" parent="." unique_id=501089356]
+offset_top = 720.0
+offset_right = 2000.0
+offset_bottom = 1260.0
+mouse_filter = 2
+color = Color(0.46666667, 0.28627452, 0.21176471, 1)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1570738024]
+position = Vector2(1000, 1080)
+
+[node name="core" type="Sprite2D" parent="Node2D" unique_id=1804239998]
+texture = SubResource("GradientTexture2D_gc0xh")
+
+[node name="Area2D" type="Area2D" parent="Node2D" unique_id=295310075]
+position = Vector2(0, 150)
+scale = Vector2(140, 25)
+script = ExtResource("2_gc0xh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Area2D" unique_id=1701252283]
+shape = SubResource("CircleShape2D_qb2l5")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1627088101]
+position = Vector2(320, 180)
+limit_left = 0
+limit_top = 0
+limit_right = 2000
+limit_bottom = 1260
+script = ExtResource("1_m30i6")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=577855776]
+
+[node name="dummyvp" type="ColorRect" parent="." unique_id=685505850]
+visible = false
+offset_left = -3.0
+offset_top = 240.0
+offset_right = 637.0
+offset_bottom = 600.0
+color = Color(1, 1, 1, 0.43137255)
+
+[connection signal="gui_input" from="Dirt1" to="." method="_on_dirt_1_gui_input"]

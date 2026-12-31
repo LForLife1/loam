@@ -1,16 +1,27 @@
 extends Camera2D
 
-@export var min_x: float = 320.0   # half viewport width (640 / 2)
-@export var max_x: float = 1680.0  # world width - half viewport
-@export var min_y: float = 180.0   # half viewport height (360 / 2)
-@export var max_y: float = 720.0   # subterranean depth - half viewport
-
 var _dragging: bool = false
+var _is_panning_y: bool = false
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Optional: prevent horizontal dragging mid-transition
+	if _is_panning_y:
+		return
+
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		_dragging = event.pressed
 	elif event is InputEventMouseMotion and _dragging:
-		position -= event.relative / zoom
-		position.x = clamp(position.x, min_x, max_x)
-		position.y = clamp(position.y, min_y, max_y)
+		position.x -= event.relative.x / zoom.x
+		var half_view := (get_viewport_rect().size / zoom) * 0.5
+		position.x = clamp(position.x, limit_left + half_view.x, limit_right - half_view.x)
+
+func pan_to_y(target_y: float, duration: float = 0.8) -> void:
+	_dragging = false
+	_is_panning_y = true
+
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(self, "position:y", target_y, duration)
+	tween.finished.connect(func(): _is_panning_y = false)
+	
