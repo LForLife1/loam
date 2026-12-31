@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bp73byvilj005"]
+
+[ext_resource type="Script" uid="uid://b5u7o5fahfvgw" path="res://garden.gd" id="1_2vcl1"]
+[ext_resource type="Script" uid="uid://b5sx6mqa23n3p" path="res://camera_2d.gd" id="1_m30i6"]
+
+[node name="Garden" type="Node2D" unique_id=2001522613]
+script = ExtResource("1_2vcl1")
+
+[node name="Sky" type="ColorRect" parent="." unique_id=715198222]
+offset_right = 2000.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.78431374, 0.74509805, 0.8392157, 1)
+
+[node name="Ground" type="ColorRect" parent="." unique_id=1468049585]
+offset_top = 180.0
+offset_right = 2000.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.61960787, 0.72156864, 0.16470589, 1)
+
+[node name="flower1" type="ColorRect" parent="." unique_id=1473223173]
+offset_left = 200.0
+offset_top = 160.0
+offset_right = 240.0
+offset_bottom = 200.0
+color = Color(1, 0.19898057, 0.3075202, 1)
+
+[node name="flower2" type="ColorRect" parent="." unique_id=573992311]
+offset_left = 1000.0
+offset_top = 160.0
+offset_right = 1040.0
+offset_bottom = 200.0
+color = Color(1, 0.19898057, 0.3075202, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1627088101]
+position = Vector2(320, 180)
+zoom = Vector2(2, 2)
+limit_left = 0
+limit_top = 0
+limit_right = 2000
+limit_bottom = 360
+script = ExtResource("1_m30i6")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=577855776]
+
+[node name="AddFlowerButton" type="Button" parent="CanvasLayer" unique_id=382365141]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "+ Add Flower"
+
+[connection signal="pressed" from="CanvasLayer/AddFlowerButton" to="." method="_on_add_flower_button_pressed"]
