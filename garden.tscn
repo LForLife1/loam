@@ -2,6 +2,20 @@
 
 [ext_resource type="Script" uid="uid://b5u7o5fahfvgw" path="res://garden.gd" id="1_2vcl1"]
 [ext_resource type="Script" uid="uid://b5sx6mqa23n3p" path="res://camera_2d.gd" id="1_m30i6"]
+[ext_resource type="Script" uid="uid://dcw6vh7sxbw7e" path="res://area_2d.gd" id="2_gc0xh"]
+
+[sub_resource type="Gradient" id="Gradient_qb2l5"]
+offsets = PackedFloat32Array(0, 0.81395346)
+colors = PackedColorArray(1, 0.60580826, 0.19073659, 1, 1, 0.3372549, 0.3372549, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gc0xh"]
+gradient = SubResource("Gradient_qb2l5")
+width = 2000
+height = 360
+fill = 1
+fill_from = Vector2(0.4957627, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qb2l5"]
 
 [node name="Garden" type="Node2D" unique_id=2001522613]
 script = ExtResource("1_2vcl1")
@@ -18,6 +32,42 @@ offset_right = 2000.0
 offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.61960787, 0.72156864, 0.16470589, 1)
+
+[node name="Dirt1" type="ColorRect" parent="." unique_id=823734528]
+offset_top = 360.0
+offset_right = 2000.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.7647059, 0.5568628, 0.4392157, 1)
+
+[node name="Dirt2" type="ColorRect" parent="." unique_id=451931682]
+offset_top = 540.0
+offset_right = 2000.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.6156863, 0.41960785, 0.3254902, 1)
+
+[node name="Dirt3" type="ColorRect" parent="." unique_id=501089356]
+offset_top = 720.0
+offset_right = 2000.0
+offset_bottom = 1260.0
+mouse_filter = 2
+color = Color(0.46666667, 0.28627452, 0.21176471, 1)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1570738024]
+position = Vector2(1000, 1080)
+
+[node name="core" type="Sprite2D" parent="Node2D" unique_id=1804239998]
+texture = SubResource("GradientTexture2D_gc0xh")
+
+[node name="Area2D" type="Area2D" parent="Node2D" unique_id=295310075]
+visible = false
+position = Vector2(0, 150)
+scale = Vector2(140, 25)
+script = ExtResource("2_gc0xh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Area2D" unique_id=1701252283]
+shape = SubResource("CircleShape2D_qb2l5")
 
 [node name="flower1" type="ColorRect" parent="." unique_id=1473223173]
 offset_left = 200.0
@@ -39,8 +89,12 @@ zoom = Vector2(2, 2)
 limit_left = 0
 limit_top = 0
 limit_right = 2000
-limit_bottom = 360
+limit_bottom = 1260
 script = ExtResource("1_m30i6")
+min_x = 160.0
+max_x = 1840.0
+min_y = 90.0
+max_y = 1170.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=577855776]
 
