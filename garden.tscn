@@ -85,16 +85,11 @@ color = Color(1, 0.19898057, 0.3075202, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1627088101]
 position = Vector2(320, 180)
-zoom = Vector2(2, 2)
 limit_left = 0
 limit_top = 0
 limit_right = 2000
 limit_bottom = 1260
 script = ExtResource("1_m30i6")
-min_x = 160.0
-max_x = 1840.0
-min_y = 90.0
-max_y = 1170.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=577855776]
 
@@ -102,5 +97,12 @@ max_y = 1170.0
 offset_right = 8.0
 offset_bottom = 8.0
 text = "+ Add Flower"
+
+[node name="dummyvp" type="ColorRect" parent="." unique_id=685505850]
+offset_left = 713.0
+offset_top = -714.0
+offset_right = 784.875
+offset_bottom = -642.1111
+scale = Vector2(16, 9)
 
 [connection signal="pressed" from="CanvasLayer/AddFlowerButton" to="." method="_on_add_flower_button_pressed"]
