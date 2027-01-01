@@ -66,6 +66,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			info_panel.visible = false
 			get_viewport().set_input_as_handled()
 
+	elif event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_G and selected_item and selected_item.has_method("set_stage"):
+			if selected_item.stage < 3:
+				selected_item.set_stage(selected_item.stage + 1)
+				get_viewport().set_input_as_handled()
+
 func _update_world_bounds() -> void:
 	sky.size.x = world_width
 	ground.size.x = world_width
