@@ -3,6 +3,7 @@ extends Node2D
 @export var flower_scene: PackedScene = preload("res://flower.tscn")
 @export var stone_scene: PackedScene = preload("res://stone.tscn")
 @export var ground_y: float = 180.0  # adjust to match where your dirt line sits
+@export var min_stone_y: float = 370.0  # stones can't go higher (smaller Y) than this
 
 @onready var sky: ColorRect = $Sky
 @onready var ground: ColorRect = $Ground
@@ -41,7 +42,8 @@ func _process(_delta: float) -> void:
 		if lock_to_ground:
 			preview_item.global_position = Vector2(mouse_pos.x, ground_y)
 		else:
-			preview_item.global_position = mouse_pos
+			var clamped_y := maxf(mouse_pos.y, min_stone_y)
+			preview_item.global_position = Vector2(mouse_pos.x, clamped_y)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_placing:
@@ -90,6 +92,8 @@ func _cancel_placing() -> void:
 	is_placing = false
 
 func _place_item() -> void:
+	if not lock_to_ground and preview_item.global_position.y < min_stone_y:
+		return  # ignore click while above the allowed depth
 	preview_item.modulate = Color(1.0, 1.0, 1.0, 1.0)
 	preview_item.enable_clicking()
 	preview_item.clicked.connect(_on_item_clicked)

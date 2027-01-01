@@ -177,9 +177,11 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_ago6t")
 text = "Add Stone"
 
 [node name="dummyvp" type="ColorRect" parent="." unique_id=685505850]
-offset_top = 506.0
-offset_right = 640.0
-offset_bottom = 866.0
+visible = false
+offset_left = -2.0
+offset_top = 362.0
+offset_right = 638.0
+offset_bottom = 722.0
 color = Color(1, 1, 1, 0.43137255)
 
 [connection signal="gui_input" from="Sky" to="." method="_on_sky_gui_input"]
