@@ -7,6 +7,9 @@ signal clicked(stone: Node2D)
 
 var is_selected: bool = false
 
+var item_title: String = "Untitled"
+var item_notes: String = ""
+
 func _ready() -> void:
 	click_area.input_pickable = false
 	border.visible = false

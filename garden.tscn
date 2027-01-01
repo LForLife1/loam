@@ -176,6 +176,27 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_sdfy2")
 theme_override_styles/hover = SubResource("StyleBoxFlat_ago6t")
 text = "Add Stone"
 
+[node name="InfoPanel" type="PanelContainer" parent="CanvasLayer" unique_id=395598046]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -43.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/InfoPanel" unique_id=713531139]
+layout_mode = 2
+
+[node name="TitleEdit" type="LineEdit" parent="CanvasLayer/InfoPanel/VBoxContainer" unique_id=918081476]
+layout_mode = 2
+placeholder_text = "Title"
+
+[node name="NotesEdit" type="TextEdit" parent="CanvasLayer/InfoPanel/VBoxContainer" unique_id=1496803171]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+placeholder_text = "Write notes..."
+
 [node name="dummyvp" type="ColorRect" parent="." unique_id=685505850]
 visible = false
 offset_left = -2.0

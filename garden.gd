@@ -12,6 +12,9 @@ extends Node2D
 @onready var dirt2: ColorRect = $Dirt2
 @onready var plant_button: Button = $CanvasLayer/PlantButton
 @onready var stone_button: Button = $CanvasLayer/StoneButton
+@onready var info_panel: PanelContainer = $CanvasLayer/InfoPanel
+@onready var title_edit: LineEdit = $CanvasLayer/InfoPanel/VBoxContainer/TitleEdit
+@onready var notes_edit: TextEdit = $CanvasLayer/InfoPanel/VBoxContainer/NotesEdit
 
 enum Layer { SURFACE, BELOW }
 var current_layer: Layer = Layer.SURFACE
@@ -30,6 +33,9 @@ var preview_item: Node2D = null
 func _ready() -> void:
 	_update_world_bounds()
 	_update_layer_ui()
+	info_panel.visible = false
+	title_edit.text_changed.connect(_on_title_changed)
+	notes_edit.text_changed.connect(_on_notes_changed)
 	# Keep background ColorRects click-through so placed items remain clickable
 	sky.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ground.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -46,15 +52,18 @@ func _process(_delta: float) -> void:
 			preview_item.global_position = Vector2(mouse_pos.x, clamped_y)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not is_placing:
-		return
-
 	if event is InputEventMouseButton and event.pressed:
-		if event.button_index == MOUSE_BUTTON_LEFT:
-			_place_item()
-			get_viewport().set_input_as_handled()
-		elif event.button_index == MOUSE_BUTTON_RIGHT:
-			_cancel_placing()
+		if is_placing:
+			if event.button_index == MOUSE_BUTTON_LEFT:
+				_place_item()
+				get_viewport().set_input_as_handled()
+			elif event.button_index == MOUSE_BUTTON_RIGHT:
+				_cancel_placing()
+				get_viewport().set_input_as_handled()
+		elif event.button_index == MOUSE_BUTTON_RIGHT and selected_item:
+			selected_item.set_selected(false)
+			selected_item = null
+			info_panel.visible = false
 			get_viewport().set_input_as_handled()
 
 func _update_world_bounds() -> void:
@@ -110,9 +119,16 @@ func _on_item_clicked(item: Node2D) -> void:
 	if selected_item == item:
 		selected_item.set_selected(false)
 		selected_item = null
+		info_panel.visible = false
 	else:
 		selected_item = item
 		selected_item.set_selected(true)
+		_show_item_info(selected_item)
+		
+func _show_item_info(item: Node2D) -> void:
+	title_edit.text = item.item_title
+	notes_edit.text = item.item_notes
+	info_panel.visible = true
 
 func _on_sky_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -152,3 +168,11 @@ func _on_dirt_2_gui_input(event: InputEvent) -> void:
 		sky.mouse_filter = Control.MOUSE_FILTER_STOP
 		dirt1.mouse_filter = Control.MOUSE_FILTER_STOP
 		dirt2.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		
+func _on_title_changed(new_text: String) -> void:
+	if selected_item:
+		selected_item.item_title = new_text
+
+func _on_notes_changed() -> void:
+	if selected_item:
+		selected_item.item_notes = notes_edit.text
