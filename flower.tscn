@@ -31,7 +31,15 @@ color = Color(1, 0.8784314, 0, 1)
 [node name="Node2D" type="Node2D" parent="." unique_id=1592157100]
 position = Vector2(-20, 0)
 
-[node name="bud" type="ColorRect" parent="Node2D" unique_id=1821483000]
+[node name="stem" type="ColorRect" parent="Node2D" unique_id=867461192]
+offset_left = 13.0
+offset_top = 40.0
+offset_right = 27.0
+offset_bottom = 130.0
+mouse_filter = 2
+color = Color(0.1274039, 0.5546875, 0.17549945, 1)
+
+[node name="bloom" type="ColorRect" parent="Node2D" unique_id=1821483000]
 offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
@@ -44,14 +52,6 @@ offset_right = 27.0
 offset_bottom = 26.0
 mouse_filter = 2
 color = Color(1, 0.7864536, 0.44218528, 1)
-
-[node name="stem" type="ColorRect" parent="Node2D" unique_id=867461192]
-offset_left = 13.0
-offset_top = 40.0
-offset_right = 27.0
-offset_bottom = 130.0
-mouse_filter = 2
-color = Color(0.1274039, 0.5546875, 0.17549945, 1)
 
 [node name="ClickArea" type="Area2D" parent="." unique_id=199094831]
 position = Vector2(-20, 0)
