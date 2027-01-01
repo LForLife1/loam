@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://b7bveuruhidjq"]
+
+[ext_resource type="Script" uid="uid://bnmyuhsp1vf8c" path="res://flower.gd" id="1_p547k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oa668"]
+size = Vector2(14, 89)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p547k"]
+size = Vector2(40, 40)
+
+[node name="flower" type="Node2D" unique_id=1656330858]
+script = ExtResource("1_p547k")
+
+[node name="border" type="Node2D" parent="." unique_id=1017192267]
+
+[node name="budb" type="ColorRect" parent="border" unique_id=1154608637]
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 41.0
+offset_bottom = 41.0
+color = Color(1, 0.87965226, 0, 1)
+
+[node name="stemb" type="ColorRect" parent="border" unique_id=1683425505]
+offset_left = 12.0
+offset_top = 39.0
+offset_right = 28.0
+offset_bottom = 131.0
+color = Color(1, 0.8784314, 0, 1)
+
+[node name="bud" type="ColorRect" parent="." unique_id=1821483000]
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(1, 0.19898057, 0.3075202, 1)
+
+[node name="core" type="ColorRect" parent="." unique_id=1735481479]
+offset_left = 13.0
+offset_top = 12.0
+offset_right = 27.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(1, 0.7864536, 0.44218528, 1)
+
+[node name="stem" type="ColorRect" parent="." unique_id=867461192]
+offset_left = 13.0
+offset_top = 40.0
+offset_right = 27.0
+offset_bottom = 130.0
+mouse_filter = 2
+color = Color(0.1274039, 0.5546875, 0.17549945, 1)
+
+[node name="ClickArea" type="Area2D" parent="." unique_id=199094831]
+monitoring = false
+monitorable = false
+
+[node name="collisionstem" type="CollisionShape2D" parent="ClickArea" unique_id=1143353363]
+position = Vector2(20, 85)
+shape = SubResource("RectangleShape2D_oa668")
+
+[node name="collisionbloom" type="CollisionShape2D" parent="ClickArea" unique_id=512336071]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_p547k")
+
+[connection signal="input_event" from="ClickArea" to="." method="_on_area_2d_input_event"]
