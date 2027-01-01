@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://d2es8c30mtdwh"]
+
+[ext_resource type="Script" uid="uid://bdlfhya72rrev" path="res://stone.gd" id="1_6s6ed"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xdcmn"]
+size = Vector2(60, 30)
+
+[node name="Stone" type="Node2D" unique_id=25197591]
+script = ExtResource("1_6s6ed")
+
+[node name="Border" type="Node2D" parent="." unique_id=220881404]
+
+[node name="bodyBorder" type="ColorRect" parent="Border" unique_id=1755517985]
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 61.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(1, 0.8784314, 0, 1)
+
+[node name="Body" type="ColorRect" parent="." unique_id=1454439707]
+offset_right = 60.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.49803922, 0.49803922, 0.49803922, 1)
+
+[node name="Highlight" type="ColorRect" parent="Body" unique_id=378157137]
+layout_mode = 0
+offset_right = 60.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.64705884, 0.64705884, 0.64705884, 1)
+
+[node name="ClickArea" type="Area2D" parent="." unique_id=381044013]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea" unique_id=766499039]
+position = Vector2(30, 15)
+shape = SubResource("RectangleShape2D_xdcmn")
+
+[connection signal="input_event" from="ClickArea" to="." method="_on_click_area_input_event"]

@@ -1,6 +1,6 @@
 extends Node2D
 
-signal clicked(flower: Node2D)
+signal clicked(stone: Node2D)
 
 @onready var click_area: Area2D = $ClickArea
 @onready var border: Node2D = $border

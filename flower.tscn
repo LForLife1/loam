@@ -18,7 +18,7 @@ offset_left = -1.0
 offset_top = -1.0
 offset_right = 41.0
 offset_bottom = 41.0
-color = Color(1, 0.87965226, 0, 1)
+color = Color(1, 0.8784314, 0, 1)
 
 [node name="stemb" type="ColorRect" parent="border" unique_id=1683425505]
 offset_left = 12.0
